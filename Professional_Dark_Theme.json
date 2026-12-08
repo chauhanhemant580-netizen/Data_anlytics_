@@ -1,0 +1,52 @@
+{
+  "name": "Professional Dark Sales Dashboard",
+  "dataColors": [
+    "#38BDF8",
+    "#A78BFA",
+    "#34D399",
+    "#FBBF24",
+    "#FB7185",
+    "#60A5FA",
+    "#F472B6",
+    "#2DD4BF"
+  ],
+  "background": "#0B1220",
+  "foreground": "#E5E7EB",
+  "tableAccent": "#38BDF8",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F8FAFC"
+              }
+            },
+            "fontSize": 14
+          }
+        ],
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#111827"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#263244"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

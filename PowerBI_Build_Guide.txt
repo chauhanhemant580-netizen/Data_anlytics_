@@ -1,0 +1,52 @@
+SALES & REVENUE ANALYSIS DASHBOARD — POWER BI STARTER KIT
+
+Files:
+1. Sales_Data.xlsx — sample transaction data (2,400 rows) plus product reference.
+2. Sales_Data.csv — same transaction data in CSV format.
+3. Professional_Dark_Theme.json — import as a Power BI report theme.
+4. DAX_Measures_and_Date_Table.txt — measures and Date table DAX.
+
+BUILD IN POWER BI DESKTOP
+1. Home > Get data > Excel > select Sales_Data.xlsx > select Sales > Load.
+   (Alternatively import Sales_Data.csv.)
+2. Check data types: OrderDate = Date; Quantity = Whole number;
+   UnitPrice, UnitCost, Revenue, Cost, Profit = Decimal number;
+   DiscountPct = Decimal number.
+3. Create the Date table and measures from the DAX file.
+4. Create relationship Date[Date] to Sales[OrderDate], one-to-many.
+   Mark Date as date table and sort Month by Month Number.
+5. View > Themes > Browse for themes > select Professional_Dark_Theme.json.
+
+SUGGESTED REPORT LAYOUT
+Page 1 — Executive Overview
+- KPI cards: Total Revenue, Total Profit, Total Orders, Profit Margin %, AOV.
+- Line chart: Date[Year-Month] vs Total Revenue.
+- Clustered column chart: Category vs Total Revenue and Total Profit.
+- Bar chart: Top 10 Products by Total Revenue (visual filter Top N = 10).
+- Donut chart: Revenue by SalesChannel.
+- Slicers: Date[Year], Date[Month], Sales[Region], Sales[Category], Sales[SalesChannel].
+
+Page 2 — Product Performance
+- Bar chart: Product vs Total Revenue; apply Top N = 10.
+- Matrix: Category > Product with Revenue, Units Sold, Total Profit, Profit Margin %.
+- Scatter: Units Sold vs Total Profit; Details = Product; Size = Total Revenue.
+
+Page 3 — Regional & Channel Analysis
+- Map (if enabled): City with Total Revenue.
+- Bar chart: Region vs Revenue and Profit.
+- Donut: SalesChannel vs Revenue.
+- Stacked column: PaymentMethod by Revenue.
+- Slicers: Region, City, SalesChannel, PaymentMethod.
+
+INTERACTION
+- Use Format > Edit interactions to ensure slicers filter all relevant visuals.
+- Add a date range slicer using Date[Date].
+- Add drill-through to Product Performance using Product.
+- Add report-page tooltips for product/category details.
+- Use conditional formatting in the matrix for Profit Margin %.
+
+NOTE
+The figures are synthetic sample data created for dashboard development and practice.
+They are not actual business results. Replace the sample rows with your own data
+using Home > Transform data / Get data. Measures and visuals will update when
+the new dataset retains the same column names and compatible data types.
