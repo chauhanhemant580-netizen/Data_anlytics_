@@ -1,72 +1,46 @@
-# Predictive Analytics Using Historical Data
+# Data Cleaning & Reporting Automation
 
-A beginner-friendly time-series forecasting project that predicts future monthly revenue from historical sales. It includes data cleaning, feature engineering, a Random Forest regression model, chronological evaluation, forecast visualizations, and exported results.
+An automated Python ETL and reporting pipeline that ingests raw, messy datasets, applies deterministic data cleaning rules, logs data quality metrics, and outputs styled multi-tab Excel reports alongside visual summary charts.
 
-## Objectives
-- Clean and prepare historical monthly data.
-- Explore trend and seasonality.
-- Build a regression-based forecasting model using lag and calendar features.
-- Evaluate performance on a chronological holdout set.
-- Forecast the next 12 months.
-- Visualize actual vs predicted revenue and feature importance.
+## Key Features
 
-## Repository structure
+- **Automated Ingestion & Validation:** Reads CSV/Excel files and standardizes column headers to `snake_case`.
+- **Data Cleaning:**
+  - Removes exact row duplicates and duplicate transaction IDs.
+  - Normalizes inconsistent text casing and trims extra whitespace.
+  - Parses dates and strips currency symbols (`$`, `₹`, `,`) into numeric types.
+  - Drops rows missing critical keys/dates and imputes missing numeric/categorical fields with audit flags.
+- **Automated Reporting:** Generates a formatted multi-sheet Excel workbook (`Regional_Summary`, `Category_Summary`, `Data_Quality_Log`, `Cleaned_Data`) and high-resolution bar charts.
+- **CI/CD Scheduling:** Includes a GitHub Actions workflow (`.github/workflows/automate_pipeline.yml`) for scheduled weekly execution and manual triggers.
+
+## Project Structure
+
 ```text
-Predictive_Analytics_Forecasting_Project/
+data-cleaning-reporting-automation/
+├── .github/
+│   └── workflows/
+│       └── automate_pipeline.yml   # Scheduled GitHub Actions automation
 ├── data/
-│   └── historical_sales.csv
-├── src/
-│   └── forecast_sales.py
-├── outputs/                  # Generated when script runs
-├── Predictive_Analytics.ipynb
-├── requirements.txt
+│   └── raw/
+│       └── raw_sales.csv           # Sample dataset with missing/dirty records
+├── output/                         # Generated Excel reports & PNG charts
 ├── .gitignore
-└── README.md
+├── pipeline.py                     # Core ETL & reporting script
+├── README.md
+└── requirements.txt
 ```
 
-## Dataset
-`data/historical_sales.csv` contains 84 monthly observations from January 2019 through December 2025. Columns:
-- `Date`: month start date
-- `RevenueINR`: monthly revenue in INR
-- `MarketingSpendINR`: illustrative monthly marketing spend
-- `Orders`: monthly order count
+## Quick Start
 
-**Data note:** The included dataset is synthetic and created for educational use. It does not represent a real business.
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-## Run the project
-Requires Python 3.9+.
+2. **Run the pipeline:**
+   ```bash
+   python pipeline.py
+   ```
 
-```bash
-pip install -r requirements.txt
-python src/forecast_sales.py
-```
-
-The script:
-1. Parses dates, removes invalid rows and duplicate months, and interpolates missing values.
-2. Creates month/year/time and lag/rolling-average features.
-3. Uses the last 12 months as a test set, preserving time order.
-4. Trains a Random Forest regression model.
-5. Reports MAE, RMSE, MAPE and R².
-6. Refits on all historical observations and recursively forecasts 12 months ahead.
-
-## Generated outputs
-- `model_metrics.csv` — evaluation metrics
-- `actual_vs_predicted.png` — holdout actual vs predicted
-- `next_12_month_forecast.csv` — next 12 monthly forecasts
-- `revenue_forecast.png` — historical series and forecast
-- `feature_importance.csv` and `feature_importance.png` — influential model features
-
-## Model interpretation
-- **MAE:** average absolute forecast error, in INR.
-- **RMSE:** penalizes larger errors more strongly, in INR.
-- **MAPE:** average absolute percentage error.
-- **R²:** proportion of variance explained on the holdout period; it can be negative if the model performs worse than a simple mean baseline.
-
-The forecast is a learning baseline, not a guaranteed prediction. Random Forest does not inherently model time-series uncertainty or extrapolate long-term trend well. Compare against seasonal-naive and statistical models (e.g., ETS/SARIMA), use rolling-origin validation, and add real business drivers before production use.
-
-## Suggested improvements
-- Compare Random Forest with seasonal naive, Exponential Smoothing and SARIMA.
-- Add prediction intervals.
-- Use daily/weekly data if available.
-- Include holidays, promotions, price changes and marketing campaigns.
-- Build an interactive Streamlit or Power BI dashboard.
+3. **View outputs:**
+   Check the `output/` folder for `automated_sales_report.xlsx` and `visual_summary.png`.
