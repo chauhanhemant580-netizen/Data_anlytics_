@@ -1,99 +1,72 @@
-# Customer Segmentation Analysis
+# Predictive Analytics Using Historical Data
 
-A beginner-friendly customer analytics project that uses **K-Means clustering** to group customers based on demographics, purchase behavior, and engagement. It includes a synthetic dataset, a reproducible Python workflow, segment profiles, and visualizations.
+A beginner-friendly time-series forecasting project that predicts future monthly revenue from historical sales. It includes data cleaning, feature engineering, a Random Forest regression model, chronological evaluation, forecast visualizations, and exported results.
 
-## Project objectives
-- Explore customer demographics and purchasing behavior.
-- Prepare numeric and categorical data for machine learning.
-- Apply K-Means clustering with standardized features.
-- Compare cluster counts using the Elbow Method and Silhouette Score.
-- Visualize segments using a 2D PCA projection.
-- Export customer-level segment labels and segment profiles for reporting.
+## Objectives
+- Clean and prepare historical monthly data.
+- Explore trend and seasonality.
+- Build a regression-based forecasting model using lag and calendar features.
+- Evaluate performance on a chronological holdout set.
+- Forecast the next 12 months.
+- Visualize actual vs predicted revenue and feature importance.
 
 ## Repository structure
 ```text
-Customer_Segmentation_GitHub_Project/
+Predictive_Analytics_Forecasting_Project/
 ├── data/
-│   └── customer_data.csv
+│   └── historical_sales.csv
 ├── src/
-│   └── segment_customers.py
-├── outputs/                 # Generated when the script runs
+│   └── forecast_sales.py
+├── outputs/                  # Generated when script runs
+├── Predictive_Analytics.ipynb
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
 ## Dataset
-`data/customer_data.csv` contains 1,200 **synthetic** customer records. Fields include:
-- `CustomerID`: unique customer identifier
-- `Gender`, `Age`, `Region`, `MembershipTier`: customer demographics/profile
-- `AnnualIncomeINR`: annual income in INR
-- `PurchaseFrequency90D`: purchases in the last 90 days
-- `AverageOrderValueINR`: average order value in INR
-- `SpendScore`: illustrative engagement/spending score (1–100)
-- `DaysSinceLastPurchase`: recency in days
-- `Returns90D`: returns in the last 90 days
-- `MarketingChannel`: channel attributed to the customer
+`data/historical_sales.csv` contains 84 monthly observations from January 2019 through December 2025. Columns:
+- `Date`: month start date
+- `RevenueINR`: monthly revenue in INR
+- `MarketingSpendINR`: illustrative monthly marketing spend
+- `Orders`: monthly order count
 
-The dataset is simulated for learning and portfolio demonstration. It does not represent real customers or a real company.
+**Data note:** The included dataset is synthetic and created for educational use. It does not represent a real business.
 
-## Requirements
-- Python 3.9+
-- pandas
-- numpy
-- matplotlib
-- scikit-learn
+## Run the project
+Requires Python 3.9+.
 
-## Run locally
-1. Clone or download this repository.
-2. Open a terminal in the project folder.
-3. Create and activate a virtual environment (recommended).
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. Run the analysis:
-   ```bash
-   python src/segment_customers.py
-   ```
+```bash
+pip install -r requirements.txt
+python src/forecast_sales.py
+```
 
-The script chooses the candidate cluster count with the highest silhouette score among k=2..8. Review the metrics and segment profiles before assigning business labels to clusters.
+The script:
+1. Parses dates, removes invalid rows and duplicate months, and interpolates missing values.
+2. Creates month/year/time and lag/rolling-average features.
+3. Uses the last 12 months as a test set, preserving time order.
+4. Trains a Random Forest regression model.
+5. Reports MAE, RMSE, MAPE and R².
+6. Refits on all historical observations and recursively forecasts 12 months ahead.
 
 ## Generated outputs
-After running, the `outputs/` folder contains:
-- `cluster_selection_metrics.csv` — inertia and silhouette score for each k
-- `segment_profiles.csv` — average customer characteristics and segment sizes
-- `customers_with_segments.csv` — original data with a `Cluster` label
-- `customer_segments_pca.png` — 2D visualization of clusters
-- `elbow_method.png` — elbow curve
-- `silhouette_scores.png` — silhouette score comparison
+- `model_metrics.csv` — evaluation metrics
+- `actual_vs_predicted.png` — holdout actual vs predicted
+- `next_12_month_forecast.csv` — next 12 monthly forecasts
+- `revenue_forecast.png` — historical series and forecast
+- `feature_importance.csv` and `feature_importance.png` — influential model features
 
-## How to interpret the segments
-Cluster numbers are arbitrary and can change when the data or model changes. Inspect `segment_profiles.csv` and give each cluster a business-friendly name based on its actual characteristics. Example actions:
-- High-value, frequent customers: loyalty rewards and early access.
-- Frequent, lower-order-value customers: bundles and cross-sell offers.
-- High-value but infrequent customers: personalized reminders and curated offers.
-- Customers with long purchase recency: win-back campaigns and feedback surveys.
+## Model interpretation
+- **MAE:** average absolute forecast error, in INR.
+- **RMSE:** penalizes larger errors more strongly, in INR.
+- **MAPE:** average absolute percentage error.
+- **R²:** proportion of variance explained on the holdout period; it can be negative if the model performs worse than a simple mean baseline.
 
-These are possible strategies, not guaranteed findings from every run.
+The forecast is a learning baseline, not a guaranteed prediction. Random Forest does not inherently model time-series uncertainty or extrapolate long-term trend well. Compare against seasonal-naive and statistical models (e.g., ETS/SARIMA), use rolling-origin validation, and add real business drivers before production use.
 
-## Methodology
-1. Load and inspect the customer data.
-2. Separate numeric and categorical features.
-3. Standardize numeric variables and one-hot encode categorical variables.
-4. Evaluate K-Means for several values of k.
-5. Fit the selected model and attach cluster labels.
-6. Summarize, visualize, and export the results.
-
-## Important considerations
-- K-Means is sensitive to feature scaling and outliers.
-- Cluster labels are not rankings.
-- Correlation does not establish causation.
-- For production use, validate data quality, privacy, stability over time, and business usefulness.
-- Do not include direct identifiers or sensitive attributes without a lawful purpose and appropriate safeguards.
-
-## Future improvements
-- Add RFM (Recency, Frequency, Monetary) segmentation.
-- Compare K-Means with DBSCAN and hierarchical clustering.
-- Add a Streamlit dashboard or Power BI report.
-- Tune features and cluster count with business validation.
+## Suggested improvements
+- Compare Random Forest with seasonal naive, Exponential Smoothing and SARIMA.
+- Add prediction intervals.
+- Use daily/weekly data if available.
+- Include holidays, promotions, price changes and marketing campaigns.
+- Build an interactive Streamlit or Power BI dashboard.
